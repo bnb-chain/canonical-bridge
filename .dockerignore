@@ -1,0 +1,18 @@
+# Keep VCS metadata and local env files out of the Docker build context.
+.git
+**/.git
+.github
+.env
+.env.*
+apps/*/.env
+apps/*/.env.*
+packages/*/.env
+packages/*/.env.*
+
+# Local install/build artifacts (rebuilt inside the image).
+# Note: common/deploy is used by the UI Dockerfile and must stay in the context.
+common/temp
+apps/*/node_modules
+packages/*/node_modules
+apps/canonical-bridge-server/dist
+packages/canonical-bridge-sdk/dist
